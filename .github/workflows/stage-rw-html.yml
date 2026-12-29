@@ -1,0 +1,26 @@
+name: stage-rw-html
+on: push
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          set -e
+          curl -sSL -o run20261229_rw011.html "https://aka.doubaocdn.com/s/ykEAhaepl5"
+          curl -sSL -o run20261229_rw012.html "https://aka.doubaocdn.com/s/A7tjmvjRUx"
+          curl -sSL -o run20261229_rw013.html "https://aka.doubaocdn.com/s/UUs4erSXDW"
+          curl -sSL -o run20261229_rw014.html "https://aka.doubaocdn.com/s/WIOy4ZYMGn"
+          curl -sSL -o run20261229_rw015.html "https://aka.doubaocdn.com/s/fUPoZYa17G"
+          curl -sSL -o run20261229_rw018.html "https://aka.doubaocdn.com/s/kQYVSZ4pep"
+      - name: commit
+        run: |
+          git config user.name "stage-bot"
+          git config user.email "stage-bot@users.noreply.github.com"
+          git add run20261229_rw0*.html
+          git diff --cached --quiet || git commit -m "stage RW-011..018 html"
+          git push
