@@ -11,16 +11,13 @@ jobs:
       - name: download
         run: |
           set -e
-          curl -sSL -o run20270101b_rw019.html "https://aka.doubaocdn.com/s/FBxNc2GgXt"
-          curl -sSL -o run20270101b_rw020.html "https://aka.doubaocdn.com/s/NZxLlUP44A"
-          curl -sSL -o run20270101b_rw021.html "https://aka.doubaocdn.com/s/zg3FivQ5bw"
-          curl -sSL -o run20270101b_rw022.html "https://aka.doubaocdn.com/s/X29o38rZDK"
-          curl -sSL -o run20270101b_rw023.html "https://aka.doubaocdn.com/s/Vl82cSuspw"
-          curl -sSL -o run20270101b_rw024.html "https://aka.doubaocdn.com/s/y2IiQzFpID"
+          curl -sSL -o t_p1.html "https://aka.doubaocdn.com/s/La1GTvvTb8"
+          curl -sSL -o t_p12.html "https://aka.doubaocdn.com/s/VJ4FTNdbxT"
+          curl -sSL -o t_p123.html "https://aka.doubaocdn.com/s/ZJZlwWuyzj"
       - name: commit
         run: |
           git config user.name "stage-bot"
           git config user.email "stage-bot@users.noreply.github.com"
-          git add run20270101b_rw0*.html
-          git diff --cached --quiet || git commit -m "stage RW-019..024 v2 html"
+          git add t_p*.html
+          git diff --cached --quiet || git commit -m "partial tests"
           git push
