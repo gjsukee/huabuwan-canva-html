@@ -11,12 +11,11 @@ jobs:
       - name: download
         run: |
           set -e
-          curl -sSL -o t_p1234.html "https://aka.doubaocdn.com/s/AUHPHOQagy"
-          curl -sSL -o t_p12345.html "https://aka.doubaocdn.com/s/oWhUvyrLpt"
+          curl -sSL -o t_p5only.html "https://aka.doubaocdn.com/s/qqF0tj9egw"
       - name: commit
         run: |
           git config user.name "stage-bot"
           git config user.email "stage-bot@users.noreply.github.com"
-          git add t_p*.html
-          git diff --cached --quiet || git commit -m "partial tests 2"
+          git add t_*.html
+          git diff --cached --quiet || git commit -m "p5 test"
           git push
