@@ -16,16 +16,12 @@ jobs:
       - name: Fetch files
         run: |
           set -e
-          curl -sSL -o run20270101d_rw025.html https://aka.doubaocdn.com/s/fargZzY5df
-          curl -sSL -o run20270101d_rw026.html https://aka.doubaocdn.com/s/e1LVoQyzsz
-          curl -sSL -o run20270101d_rw027.html https://aka.doubaocdn.com/s/KYJYGDWXHn
-          curl -sSL -o run20270101d_rw028.html https://aka.doubaocdn.com/s/51yuKZLduV
-          ls -la run20270101d_*.html
-          head -c 120 run20270101d_rw025.html
+          curl -sSL -o run20270101e_rw026.html https://aka.doubaocdn.com/s/ATZGV74byN
+          ls -la run20270101e_rw026.html
       - name: Commit
         run: |
           git config user.name 'stage-bot'
           git config user.email 'stage-bot@users.noreply.github.com'
-          git add run20270101d_*.html
-          git commit -m 'add rw025-028 html' || echo 'no changes'
+          git add run20270101e_rw026.html
+          git commit -m 'add rw026 v2 html' || echo 'no changes'
           git push
