@@ -1,24 +1,31 @@
 name: stage-rw-html
-on: push
+on:
+  push:
+    paths:
+      - '.github/workflows/stage-rw-html.yml'
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   stage:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: download
+      - name: Fetch files
         run: |
           set -e
-          curl -sSL -o run20270101c_rw019.html "https://aka.doubaocdn.com/s/dNOl2x3IVn"
-          curl -sSL -o run20270101c_rw020.html "https://aka.doubaocdn.com/s/gLS7wVjmFf"
-          curl -sSL -o run20270101c_rw021.html "https://aka.doubaocdn.com/s/CfLpDx06xV"
-          curl -sSL -o run20270101c_rw023.html "https://aka.doubaocdn.com/s/lv5ErA1ljU"
-      - name: commit
+          curl -sSL -o run20270101d_rw025.html https://aka.doubaocdn.com/s/fargZzY5df
+          curl -sSL -o run20270101d_rw026.html https://aka.doubaocdn.com/s/e1LVoQyzsz
+          curl -sSL -o run20270101d_rw027.html https://aka.doubaocdn.com/s/KYJYGDWXHn
+          curl -sSL -o run20270101d_rw028.html https://aka.doubaocdn.com/s/51yuKZLduV
+          ls -la run20270101d_*.html
+          head -c 120 run20270101d_rw025.html
+      - name: Commit
         run: |
-          git config user.name "stage-bot"
-          git config user.email "stage-bot@users.noreply.github.com"
-          git add run20270101c_rw0*.html
-          git diff --cached --quiet || git commit -m "stage lean html"
+          git config user.name 'stage-bot'
+          git config user.email 'stage-bot@users.noreply.github.com'
+          git add run20270101d_*.html
+          git commit -m 'add rw025-028 html' || echo 'no changes'
           git push
