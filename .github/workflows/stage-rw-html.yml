@@ -11,11 +11,14 @@ jobs:
       - name: download
         run: |
           set -e
-          curl -sSL -o t_p15only.html "https://aka.doubaocdn.com/s/8APkQlqgDj"
+          curl -sSL -o run20270101c_rw019.html "https://aka.doubaocdn.com/s/dNOl2x3IVn"
+          curl -sSL -o run20270101c_rw020.html "https://aka.doubaocdn.com/s/gLS7wVjmFf"
+          curl -sSL -o run20270101c_rw021.html "https://aka.doubaocdn.com/s/CfLpDx06xV"
+          curl -sSL -o run20270101c_rw023.html "https://aka.doubaocdn.com/s/lv5ErA1ljU"
       - name: commit
         run: |
           git config user.name "stage-bot"
           git config user.email "stage-bot@users.noreply.github.com"
-          git add t_*.html
-          git diff --cached --quiet || git commit -m "p15 test"
+          git add run20270101c_rw0*.html
+          git diff --cached --quiet || git commit -m "stage lean html"
           git push
